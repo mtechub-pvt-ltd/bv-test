@@ -1,0 +1,506 @@
+.routes-container {
+  @apply flex lg:w-[83vw] w-full flex-col overflow-x-hidden;
+  max-width: 100%;
+}
+
+.main-content {
+  @apply p-4 overflow-x-hidden overflow-y-auto;
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+/* Ensure all direct children of main-content don't overflow */
+.main-content>* {
+  max-width: 100%;
+  box-sizing: border-box;
+}
+
+.rdt_TableCol_Sortable {
+  @apply cursor-pointer font-bold;
+}
+
+.grid-2 {
+  @apply min-h-screen w-full grid grid-cols-1 lg:grid-cols-2 place-items-center bg-slate-50 dark:bg-dark_bg_4 dark:text-dark_text_1 overflow-x-hidden;
+  max-width: 100vw;
+}
+
+.logo-container {
+  @apply dark:bg-dark_bg_4 hidden lg:flex items-center justify-center bg-slate-50 w-full h-full p-8;
+}
+
+.logo-container img {
+  mix-blend-mode: multiply;
+}
+
+.dark .logo-container img {
+  mix-blend-mode: lighten;
+}
+
+.logo {
+  @apply w-full h-full object-contain;
+}
+
+.form-container {
+  @apply bg-white dark:bg-dark_bg_5 flex flex-col gap-4 justify-start items-start w-full max-w-2xl shadow-2xl rounded-3xl p-6 sm:p-8 lg:p-10 mx-auto my-auto overflow-y-auto max-h-[85vh];
+}
+
+.form-container::-webkit-scrollbar,
+.auth-body::-webkit-scrollbar {
+  width: 6px;
+}
+
+.form-container::-webkit-scrollbar-thumb,
+.auth-body::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.4);
+  border-radius: 999px;
+}
+
+.form-container::-webkit-scrollbar-track,
+.auth-body::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.forget-pass {
+  @apply flex w-full justify-end text-sm font-semibold cursor-pointer;
+}
+
+.input-container {
+  @apply w-full;
+}
+
+.dropdown-menu {
+  @apply dark:bg-dark_bg_2 bg-card_bg shadow-xl dark:shadow-none dark:text-dark_text_1 rounded-lg absolute top-11 right-0 min-w-[200px] flex flex-col p-1 z-50;
+  border: 1px solid rgba(0,0,0,0.05);
+}
+
+.dropdown-item {
+  @apply tracking-wider text-[.95rem] font-medium px-4 py-2.5 rounded-md cursor-pointer transition-colors duration-200 hover:bg-gray-100 dark:hover:bg-dark_bg_3;
+}
+
+.sub-heading {
+  @apply dark:text-dark_text_1 font-bold text-sm;
+}
+
+.card-view {
+  @apply grid lg:grid-cols-3 md:grid-cols-2 grid-cols-1 gap-4;
+}
+
+.auth-card {
+  @apply w-full h-full flex flex-col justify-center items-center p-4;
+}
+
+.info-text {
+  @apply text-sm text-gray-500 dark:text-gray-400 max-w-md text-center -mt-2 mb-2;
+}
+
+.auth-body {
+  @apply bg-white dark:bg-dark_bg_5 flex flex-col gap-4 justify-start items-center w-full max-w-2xl shadow-2xl rounded-3xl p-6 sm:p-8 lg:p-10 mx-auto my-auto overflow-y-auto max-h-[85vh];
+}
+
+.auth-text {
+  @apply text-2xl font-bold text-gray-900 dark:text-white text-center;
+}
+
+.heading {
+  @apply cursor-pointer font-bold text-lg text-light_text_1 dark:text-dark_text_1 whitespace-pre-wrap;
+}
+
+/* Dashboard-specific section heading style to make sections easy to identify */
+.dashboard-section-heading {
+  @apply flex items-center gap-3 mb-4 mt-8;
+}
+
+.dashboard-section-heading .heading-text {
+  @apply text-2xl font-extrabold text-gray-800 dark:text-white;
+}
+
+.dashboard-section-heading .heading-badge {
+  @apply bg-blue-100 text-blue-800 px-2 py-1 rounded-full text-sm font-semibold;
+}
+
+.dashboard-section-heading .heading-underline {
+  content: "";
+  display: block;
+  @apply h-[2px] bg-gray-200 w-full ml-2;
+}
+
+/* Ensure cards containers are responsive on all screen sizes */
+.cards-container {
+  @apply mb-2 grid gap-2 md:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5;
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
+/* Grid item wrapper — fixed widths for regular/featured to match YouTube proportions */
+.grid-item-with-profile {
+  display: inline-block !important;
+  width: 360px !important;
+  max-width: 100% !important;
+  min-width: 360px !important;
+  flex-shrink: 0 !important;
+  flex-grow: 0 !important;
+  box-sizing: border-box;
+  vertical-align: top;
+}
+
+.grid-item-with-profile.featured {
+  width: 432px !important;
+  min-width: 432px !important;
+}
+
+.cards-container-horizontal {
+  @apply flex gap-4 overflow-x-auto pb-2 pt-1 px-1 items-start;
+  scrollbar-gutter: stable;
+  /* reserve space for scrollbar to avoid layout shift */
+  max-width: 100%;
+  /* Prevent content from extending beyond container */
+  -webkit-overflow-scrolling: touch;
+}
+
+/* Ensure each thumbnail/card doesn't shrink in horizontal flow */
+.cards-container-horizontal .thumbnail-container {
+  @apply flex-none;
+}
+
+/* Ensure any direct child of horizontal container doesn't shrink (covers various card types) */
+.cards-container-horizontal>* {
+  @apply flex-none;
+}
+
+/* Thin, unobtrusive horizontal scrollbar for WebKit */
+.cards-container-horizontal::-webkit-scrollbar {
+  height: 8px;
+}
+
+.cards-container-horizontal::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.cards-container-horizontal::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 9999px;
+}
+
+/* For Firefox: make scrollbar smaller and keep track stable */
+.cards-container-horizontal {
+  scrollbar-width: thin;
+}
+
+.thumbnail-container {
+  width: 100% !important;
+  min-height: 200px !important;
+  aspect-ratio: 16 / 9 !important;
+  display: flex !important;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #f3f4f6;
+  border-radius: 0.75rem;
+}
+
+.dark .thumbnail-container {
+  background-color: #1f2937 !important;
+}
+
+.video-thumbnail {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  overflow: hidden;
+  display: block;
+}
+
+/* Make the inner wrapper inside .thumbnail-container fill the full card */
+.thumbnail-container-inner {
+  width: 100% !important;
+  height: 100% !important;
+}
+
+/* Featured (large) thumbnail styles */
+.thumbnail-container.featured {
+  width: 100% !important;
+  min-height: 240px !important;
+  aspect-ratio: 16 / 9 !important;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  justify-content: center;
+  align-items: center;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #f3f4f6;
+  border-radius: 0.75rem;
+}
+
+.dark .thumbnail-container.featured {
+  background-color: #1f2937 !important;
+}
+
+.video-thumbnail.featured {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* Ensure captions are centered under thumbnails */
+.thumbnail-container p {
+  text-align: center;
+  width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.capture-container {
+  @apply w-36 h-36 bg-gray-100 p-2 rounded-lg flex flex-col gap-1 justify-center items-center text-sm cursor-pointer text-center text-gray-700;
+}
+
+.player {
+  @apply relative w-full h-[82vh] bg-dark_bg_2 overflow-hidden;
+}
+
+.action-buttons-container {
+  @apply flex items-center justify-between mt-2;
+}
+
+.action-button {
+  @apply flex items-center gap-1 text-gray-700 dark:text-dark_text_1;
+}
+
+.p-card-avatar {
+  @apply rounded-full w-11 h-11 border flex justify-center items-center;
+}
+
+.top-video-card {
+  @apply border border-gray-200 p-2 rounded-md flex flex-col justify-center gap-2 cursor-pointer;
+  @apply w-60 h-44 md:w-72 md:h-48;
+}
+
+/* Ensure play icon inside top-video-card is centered */
+.top-video-card>svg {
+  @apply mx-auto my-0;
+}
+
+.previewer {
+  @apply relative w-full h-[82vh] overflow-hidden;
+}
+
+.viewer-container {
+  @apply w-full h-[98vh] overflow-auto;
+}
+
+.mondo-container {
+  @apply w-full max-h-[100vh] overflow-auto;
+}
+
+.offer-button {
+  @apply flex justify-center items-center gap-2 border border-gray-200 rounded-lg px-2 py-1;
+}
+
+.letter-card {
+  @apply w-48 h-auto max-h-36 border-b-2 border-t-4 overflow-hidden my-4 p-1 cursor-pointer;
+}
+
+.sigCanvas {
+  border: 1px solid #ccc;
+}
+
+.img-card-avatar {
+  @apply rounded-full w-28 h-28 border flex justify-center items-center;
+}
+
+/* PicTours specific larger thumbnails */
+/* Same width as base YouTube-style card but taller (portrait) — width=other modules, height>width */
+.pic-tours-view .thumbnail-container {
+  width: 100% !important;
+  aspect-ratio: 4 / 5 !important;
+  min-height: 280px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  border: 1px solid #d1d5db;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.pic-tours-view .video-thumbnail {
+  @apply w-full h-full object-cover rounded-xl overflow-hidden;
+}
+
+/* Larger featured top image for PicTours view only (do not affect other modules) */
+.pic-tours-view .video-thumbnail.featured {
+  /* Same width as base, taller portrait */
+  @apply w-full h-full;
+}
+
+.pic-tours-view .thumbnail-container p {
+  @apply text-center w-full truncate mt-3;
+}
+
+/* Featured PicTours thumbnail: keep portrait aspect (override base 16:9) */
+.pic-tours-view .thumbnail-container.featured {
+  width: 100% !important;
+  aspect-ratio: 4 / 5 !important;
+  min-height: 320px !important;
+}
+
+/* add more space between cards on PicTours page */
+.pic-tours-view .cards-container {
+  @apply mb-2 grid gap-2 md:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5;
+}
+
+/* Slightly larger horizontal gap for PicTours when using horizontal scrolling */
+.pic-tours-view .cards-container-horizontal {
+  @apply gap-4;
+}
+
+/* MondoMarket specific larger thumbnails — same portrait frame as PicTours */
+/* Same width as base YouTube-style card but taller (portrait) — width=other modules, height>width */
+.mondo-market-view .thumbnail-container {
+  width: 100% !important;
+  aspect-ratio: 4 / 5 !important;
+  min-height: 280px !important;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 0.25rem;
+  margin-bottom: 0.25rem;
+  cursor: pointer;
+  justify-content: center;
+  align-items: center;
+  position: relative;
+  z-index: 10;
+  border: 1px solid #d1d5db;
+  box-sizing: border-box;
+  overflow: hidden;
+  background-color: #000000;
+}
+
+.mondo-market-view .video-thumbnail {
+  @apply w-full h-full object-cover rounded-xl overflow-hidden;
+}
+
+/* Larger featured top image for MondoMarket view only (do not affect other modules) */
+.mondo-market-view .video-thumbnail.featured {
+  @apply w-full h-full;
+}
+
+.mondo-market-view .thumbnail-container p {
+  @apply text-center w-full truncate mt-3;
+}
+
+/* Featured MondoMarket thumbnail: keep portrait aspect (override base 16:9) */
+.mondo-market-view .thumbnail-container.featured {
+  width: 100% !important;
+  aspect-ratio: 4 / 5 !important;
+  min-height: 320px !important;
+}
+
+/* add more space between cards on MondoMarket page */
+.mondo-market-view .cards-container {
+  @apply mb-2 grid gap-2 md:gap-4 grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5;
+}
+
+/* Slightly larger horizontal gap for MondoMarket when using horizontal scrolling */
+.mondo-market-view .cards-container-horizontal {
+  @apply gap-4;
+}
+
+/* Open Letters - Increase spacing between cards */
+.open-letters-view .cards-container-horizontal {
+  @apply gap-4;
+}
+
+/* Open Letters - Make normal cards taller like PicTours */
+/* Same width as base YouTube-style card but taller (portrait) — width=other modules, height>width */
+.open-letters-view .letter-card {
+  @apply w-full aspect-[4/5] flex flex-col gap-3 my-1 cursor-pointer relative z-10;
+  @apply border-b-2 border-t-4 p-2;
+  max-height: none;
+  /* Base .letter-card uses overflow:hidden — that clips avatars/cover in tall layouts */
+  overflow: visible;
+  border-bottom-width: 4px;
+  border-bottom-color: #eab308;
+}
+
+/* Top-record letter: auto height so cover + header + body are never clipped (grid uses ThumbnailCard, not LetterCard) */
+.open-letters-view .letter-card.featured {
+  @apply w-full;
+  height: auto;
+  min-height: 0;
+  max-height: none;
+  overflow: visible;
+  /* Keep top yellow accent, remove bottom divider above profile/action row */
+  border-bottom-width: 0;
+  border-top-width: 4px;
+  border-top-color: #eab308;
+}
+
+/* Featured top letter in Open Letters module - full width to match other modules */
+.letter-grid-item.featured,
+.open-letters-view .letter-grid-item.featured,
+.grid-item-with-profile.letter-grid-item.featured {
+  display: block !important;
+  width: 100% !important;
+  max-width: 100% !important;
+  min-width: 0 !important;
+  flex-shrink: 1 !important;
+  flex-grow: 1 !important;
+}
+
+/* Generic horizontal scroller used by Qafi and similar views */
+.horizontal-scroller,
+.scroller-viewport {
+  @apply overflow-x-auto px-2 pb-2;
+  /* allow horizontal scroll, small padding */
+  scrollbar-gutter: stable;
+}
+
+.horizontal-scroller>.flex,
+.scroller-viewport>.flex {
+  @apply gap-3 flex-nowrap;
+}
+
+/* Ensure each child inside the scroller doesn't shrink and keeps its width/height */
+.horizontal-scroller>.flex>*,
+.scroller-viewport>.flex>* {
+  @apply flex-none;
+}
+
+/* Thin, unobtrusive scrollbar for scroller classes */
+.horizontal-scroller::-webkit-scrollbar,
+.scroller-viewport::-webkit-scrollbar {
+  height: 8px;
+}
+
+.horizontal-scroller::-webkit-scrollbar-thumb,
+.scroller-viewport::-webkit-scrollbar-thumb {
+  background: rgba(156, 163, 175, 0.5);
+  border-radius: 9999px;
+}
+
+.horizontal-scroller {
+  scrollbar-width: thin;
+}
+
+.scroller-viewport {
+  scrollbar-width: thin;
+}

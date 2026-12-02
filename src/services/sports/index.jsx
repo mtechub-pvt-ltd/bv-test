@@ -1,0 +1,368 @@
+import { useEffect, useState } from "react";
+import { useDispatch, useSelector } from "react-redux";
+import * as Yup from "yup";
+
+import AppInput from "../../components/form/AppInput";
+import AppSelect from "../../components/form/AppSelect";
+import Button from "../../components/form/Button";
+import ErrorMessage from "../../components/form/ErrorMessage";
+import Form from "../../components/form/Form";
+import { Spinner } from "../../components/theme/Loader";
+import AppTextArea from "../../components/form/AppTextArea";
+
+import { FaPlusCircle } from "react-icons/fa";
+import { Toast } from "../../components/theme/Toast";
+import {
+  buildModuleVideoMediaPayload,
+  buildSportsUpdatePayload,
+  finalizeSportsMediaFields,
+} from "../../utils/common/buildMediaPayload";
+import { resolveModuleMedia } from "../../utils/common/resolveModuleMedia";
+
+import { copyLink } from "../../utils/copyLink";
+import {
+  addCommentOnSportsAndSports,
+  addSportsAndSports,
+  getSportsAndSportsComments,
+  getSportsAndSportsLikes,
+  getSportsAndSportsSubCategoryByCategory,
+  likeUnlikeSportsAndSports,
+} from "../../app/features/sportsandsports";
+import { createNotification } from "../../app/features/notification";
+import { NOTIFICATION_MODULES } from "../../app/features/user/global";
+import ModulePreviewer from "../../components/ui/ModulePreviewer";
+import UploadTile from "../../components/ui/UploadTile";
+import { useTranslation } from "../../utils/useTranslation";
+
+export { buildSportsUpdatePayload };
+
+export const AddSports = ({ setAddModal, dispatch, setReload, categoryId, hideSubmitButton = false, setIsLoading: setModalLoading }) => {
+  const { user } = useSelector((state) => state.user);
+  const { token } = useSelector((state) => state.auth);
+  const { textColor, borderColor, bgColor } = useSelector(
+    (state) => state.theme
+  );
+  const { t } = useTranslation();
+
+  const [subCategory, setSubCategory] = useState([]);
+  const [isLoading, setIsLoading] = useState(false);
+
+  const handleAddSports = async (data, { resetForm }) => {
+    setIsLoading(true);
+    setModalLoading?.(true);
+    try {
+      const mediaFields = finalizeSportsMediaFields(
+        await buildModuleVideoMediaPayload(data?.image, data?.thumbnail, t, token)
+      );
+      const { image: _file, thumbnail: _thumb, ...rest } = data;
+      const payload = { ...rest, ...mediaFields };
+      const { statusCode } = await dispatch(
+        addSportsAndSports({ token, payload })
+      ).unwrap();
+
+      if (statusCode === 201) {
+        Toast("success", t("sportsUploadedSuccessfully"));
+        setReload((prev) => !prev);
+
+        // Fire global notification
+        dispatch(
+          createNotification({
+            token,
+            payload: {
+              sender_id: user?.id,
+              receiver_id: 0, // Broadcast
+              is_all_user: true,
+              type: 1,
+              moduletype: NOTIFICATION_MODULES.SPORTS,
+              item_id: 0,
+              title: t("newSportsPost"),
+              content: `${user?.name || user?.username || t("someone")} ${t("justUploadedSports")}`,
+            },
+          })
+        );
+
+        setAddModal(false);
+        resetForm();
+      }
+    } catch (error) {
+      console.error("Upload Error:", error);
+      Toast("error", error?.message || t("errorUploadingSports"));
+    } finally {
+      setIsLoading(false);
+      setModalLoading?.(false);
+    }
+  };
+
+  useEffect(() => {
+    const fetchSubCategories = async () => {
+      if (categoryId) {
+        const { AllCategories } = await dispatch(
+          getSportsAndSportsSubCategoryByCategory({ token, id: categoryId })
+        ).unwrap();
+
+        setSubCategory(AllCategories);
+      }
+    };
+
+    fetchSubCategories();
+  }, []);
+
+  return (
+    <>
+      <Form
+        initialValues={{
+          name: "",
+          description: "",
+          category_id: categoryId,
+          sub_category_id: "",
+          image: "",
+          thumbnail: "",
+          user_id: user?.id,
+        }}
+        validationSchema={Yup.object().shape({
+          name: Yup.string().required(t("nameRequired")),
+          description: Yup.string().required(t("descriptionRequired")),
+          sub_category_id: Yup.string().required(t("subCategoryRequired")),
+          image: Yup.mixed().required(t("imageRequired")),
+        })}
+        onSubmit={handleAddSports}
+      >
+        {({ handleSubmit, values, handleChange, setFieldValue }) => (
+          <div className="flex-col-start gap-5">
+            <div className="w-full flex items-stretch gap-5 flex-wrap">
+              <UploadTile
+                value={values.image}
+                onFileSelect={(file) => {
+                  if (!file) return;
+                  const isVideo = file.type && file.type.startsWith("video");
+                  setFieldValue("image", file);
+                  if (!isVideo) setFieldValue("thumbnail", "");
+                }}
+                accept="image/*,video/*"
+                placeholder={t("uploadImageOrVideo")}
+                bgColor={bgColor}
+                errorName="image"
+              />
+
+              {values.image instanceof File && values.image.type.startsWith("video") && (
+                <UploadTile
+                  value={values.thumbnail}
+                  onFileSelect={(file) => setFieldValue("thumbnail", file)}
+                  accept="image/*"
+                  placeholder={t("videoThumbnail")}
+                  bgColor={bgColor}
+                  errorName="thumbnail"
+                />
+              )}
+            </div>
+
+            <div className="input-container">
+              <AppInput
+                label={t("name")}
+                name="name"
+                value={values.name}
+                onChange={handleChange}
+              />
+              <ErrorMessage name="name" />
+            </div>
+
+            <div className="input-container">
+              <AppSelect
+                label={t("subCategory")}
+                name="sub_category_id"
+                value={values.sub_category_id}
+                onChange={handleChange}
+                options={subCategory}
+              />
+              <ErrorMessage name="sub_category_id" />
+            </div>
+
+            <div className="input-container">
+              <AppTextArea
+                label={t("description")}
+                name="description"
+                value={values.description}
+                onChange={handleChange}
+              />
+              <ErrorMessage name="description" />
+            </div>
+
+            {!hideSubmitButton && (
+              <div className="btn-container">
+                <Button
+                  title={t("add")}
+                  icon={FaPlusCircle}
+                  width={false}
+                  onClick={handleSubmit}
+                  isLoading={isLoading}
+                />
+              </div>
+            )}
+          </div>
+        )}
+      </Form>
+    </>
+  );
+};
+
+export const SportsPreviewer = ({ image, isOpen, onClose }) => {
+  const { t } = useTranslation();
+  const dispatch = useDispatch();
+  const { user } = useSelector((state) => state.user);
+  const { token } = useSelector((state) => state.auth);
+  const { isLoading } = useSelector((state) => state.sportsandsports);
+
+  const [likes, setLikes] = useState(0);
+  const [isLiked, setIsLiked] = useState(false);
+  const [comments, setComments] = useState([]);
+  const [totalComments, setTotalComments] = useState(0);
+  const [commentText, setCommentText] = useState("");
+
+  const sportId = image?.sports_id || image?.sport_id;
+
+  const handleComment = async () => {
+    if (!commentText.trim()) return;
+
+    const previousComments = [...comments];
+
+    try {
+      const payload = {
+        user_id: user?.id,
+        sport_id: sportId,
+        comment: commentText,
+      };
+
+      setComments((prev) => [...prev, commentText]);
+
+      const { statusCode } = await dispatch(
+        addCommentOnSportsAndSports({ payload, token })
+      ).unwrap();
+
+      if (statusCode === 201) {
+        setCommentText("");
+        await getAllComments();
+        // Fire notification
+        const receiverId = image?.user_id || image?.userid;
+      } else {
+        setComments(previousComments);
+      }
+    } catch (error) {
+      setComments(previousComments);
+    }
+  };
+
+  const handleLike = async () => {
+    if (!sportId) return;
+
+    // Capture previous values to avoid stale closure
+    const previousIsLiked = isLiked;
+    const previousLikes = likes;
+
+    // Optimistic update
+    setIsLiked(!previousIsLiked);
+    setLikes(previousIsLiked ? previousLikes - 1 : previousLikes + 1);
+
+    try {
+      const payload = {
+        user_id: user?.id,
+        sport_id: sportId,
+      };
+
+      const { statusCode } = await dispatch(
+        likeUnlikeSportsAndSports({ payload, token })
+      ).unwrap();
+
+      if (statusCode === 201) {
+        await getAllLikes();
+        // Fire notification only when it was a new like (not an unlike)
+        if (!previousIsLiked) {
+          const receiverId = image?.user_id || image?.userid;
+          if (receiverId && receiverId !== user?.id) {
+            dispatch(createNotification({
+              token,
+              payload: {
+                sender_id: user?.id,
+                receiver_id: receiverId,
+                type: 1,
+                moduletype: NOTIFICATION_MODULES.SPORTS,
+                item_id: sportId,
+                title: t("newLike"),
+                content: `${user?.name || user?.username || t("someone")} ${t("likedYourSports")}`,
+              },
+            }));
+          }
+        }
+      }
+    } catch (error) {
+      // Revert using captured values
+      setIsLiked(previousIsLiked);
+      setLikes(previousLikes);
+    }
+  };
+
+  const getAllLikes = async () => {
+    if (!sportId) return;
+
+    try {
+      const data = await dispatch(
+        getSportsAndSportsLikes({ token, id: sportId })
+      ).unwrap();
+
+      setLikes(data?.likes || 0);
+
+      const userHasLiked =
+        Array.isArray(data?.allLikes) &&
+        data.allLikes.some((like) => like.user_id === user?.id);
+
+      setIsLiked(userHasLiked);
+    } catch (error) {
+      console.error("Error fetching likes:", error);
+    }
+  };
+
+  const getAllComments = async () => {
+    if (!sportId) return;
+
+    try {
+      const data = await dispatch(
+        getSportsAndSportsComments({ token, id: sportId })
+      ).unwrap();
+
+      setTotalComments(data?.totalComments || 0);
+
+      setComments(data?.comments);
+    } catch (error) {
+      console.error("Error fetching comments:", error);
+    }
+  };
+
+  useEffect(() => {
+    getAllLikes();
+    getAllComments();
+  }, [sportId]);
+
+  const resolved = resolveModuleMedia(image);
+
+  return (
+    <ModulePreviewer
+      media={resolved.mediaType === "video" ? resolved.media : resolved.image}
+      mediaType={resolved.mediaType}
+      isOpen={isOpen}
+      onClose={onClose}
+      likes={likes}
+      comments={comments}
+      commentText={commentText}
+      setCommentText={setCommentText}
+      totalComments={totalComments}
+      OnLike={handleLike}
+      OnCopy={() => copyLink(effectiveImage, NOTIFICATION_MODULES.SPORTS)}
+      onComment={handleComment}
+      description={image?.description}
+      userImage={image?.user_image || image?.userimage}
+      userName={image?.username}
+      title={image?.title || image?.name}
+      isLoading={isLoading}
+      isLiked={isLiked}
+    />
+  );
+};

@@ -1,0 +1,45 @@
+.sidebar {
+  @apply relative flex-shrink-0 lg:w-[19.5vw] lg:min-w-[285px] h-full text-light_text_1 dark:bg-dark_bg_5 dark:text-dark_text_1 pr-2 py-5 pl-4 border-r-[.5px] dark:border-none dark:shadow-md bg-white;
+  @apply overflow-y-auto max-h-screen;
+}
+
+.close-icon {
+  @apply absolute top-3 right-3 text-3xl p-1 rounded-md text-gray-600 dark:text-white bg-white dark:bg-dark_bg_5 shadow-md z-50;
+}
+
+.close-icon svg {
+  width: 40px;
+  height: 40px;
+}
+
+/* Ensure svg icon uses current color and is fully opaque in dark mode */
+.close-icon svg,
+.close-icon svg path,
+.close-icon svg circle,
+.close-icon svg line {
+  color: inherit;
+  fill: currentColor !important;
+  stroke: currentColor !important;
+  opacity: 1 !important;
+}
+
+.row {
+  @apply flex justify-start items-center gap-3;
+}
+
+.logo-text {
+  @apply lg:text-base font-bold dark:text-dark_text_1 text-sm tracking-wide;
+}
+
+.link-container {
+  @apply w-full px-3 py-2 my-2 rounded;
+}
+
+.links {
+  @apply flex justify-start items-center gap-2 cursor-pointer hover:scale-x-95 duration-200 w-full;
+}
+
+/* Moderate top gap for section headers */
+.sidebar .link-container:first-child {
+  @apply mt-4;
+}

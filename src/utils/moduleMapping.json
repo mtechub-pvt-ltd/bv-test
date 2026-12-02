@@ -1,0 +1,58 @@
+[
+    {
+        "label": "Video-Mania",
+        "value": "video_category"
+    },
+    {
+        "label": "Pic Tours",
+        "value": "pic_category"
+    },
+    {
+        "label": "On-News",
+        "value": "news_category"
+    },
+    {
+        "label": "SportSpots",
+        "value": "sports_category"
+    },
+    {
+        "label": "Open Letters",
+        "value": "disc_category"
+    },
+    {
+        "label": "TV Progmax",
+        "value": "tv_progmax_category"
+    },
+    {
+        "label": "Q & A",
+        "value": "qafi_category"
+    },
+    {
+        "label": "InterLearning",
+        "value": "learning_hobbies_category"
+    },
+    {
+        "label": "Kids Vids",
+        "value": "kid_vids_category"
+    },
+    {
+        "label": "Fan-Star Zone",
+        "value": "fan_star_category"
+    },
+    {
+        "label": "Cinematic",
+        "value": "cinematics_category"
+    },
+    {
+        "label": "EmojiMagic",
+        "value": "gebc_category"
+    },
+    {
+        "label": "Mondo Market",
+        "value": "item_category"
+    },
+    {
+        "label": "Mass App",
+        "value": "mass_app"
+    }
+]

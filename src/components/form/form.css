@@ -1,0 +1,57 @@
+.grid-button {
+  @apply flex justify-center items-center gap-2 border-[0.5px] dark:border-dark_text_1 rounded px-2 py-1 dark:text-dark_text_1;
+}
+
+.search-container {
+  @apply w-full bg-white dark:bg-dark_bg_4 flex items-center gap-1  h-8 rounded-md 
+    border my-2 px-3 min-w-0 max-w-md;
+}
+
+.search-input {
+  @apply outline-none dark:bg-dark_bg_4 border-none flex-grow flex-1 dark:text-dark_text_1 min-w-0 pl-1;
+}
+
+.app-input {
+  @apply flex-1 px-3 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-dark_bg_1 border-none outline-none whitespace-nowrap;
+}
+.app-select {
+  @apply w-full flex-1 px-3 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-dark_bg_1 border-none outline-none;
+}
+.app-textarea {
+  @apply flex-1 px-3 py-2 text-gray-700 dark:text-gray-300 bg-white dark:bg-dark_bg_1 border-none outline-none;
+}
+
+.app-textarea:placeholder-shown {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+.app-textarea::placeholder,
+.app-input::placeholder {
+  white-space: nowrap !important;
+  overflow: hidden !important;
+  text-overflow: ellipsis !important;
+}
+
+/* In dark mode, form field placeholders should be white */
+
+.dark .app-input::placeholder,
+.dark .app-textarea::placeholder,
+.modal-root.dark .app-input::placeholder,
+.modal-root.dark .app-textarea::placeholder {
+  color: #fff !important;
+  opacity: 1 !important;
+}
+
+.modal-root.dark .app-input,
+.modal-root.dark .app-textarea {
+  /* keep input text readable (users asked placeholder white only) */
+  color: #e5e7eb; /* gray-200 */
+}
+
+/* Ensure emoji-mart picker stays responsive and fits within screen bounds */
+em-emoji-picker {
+  width: 100% !important;
+  max-width: 100% !important;
+}

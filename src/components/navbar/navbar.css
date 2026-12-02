@@ -1,0 +1,52 @@
+.navbar {
+  @apply sticky top-0 left-0 right-0 z-40 w-full flex items-center justify-between px-5 py-4 h-16 border-b-[.5px] dark:border-none cursor-pointer select-none caret-transparent;
+  max-width: 100vw;
+  overflow-x: hidden;
+  overflow: visible; /* allow dropdowns to escape navbar bounds */
+}
+
+.dark .navbar {
+  background-color: #000000;
+  color: white;
+}
+
+/* Logo in navbar - relative on mobile, absolute centered on desktop */
+.navbar-logo {
+  @apply flex items-center pointer-events-none select-none caret-transparent;
+}
+
+/* Hide on mobile, show as absolute centered on desktop */
+.navbar-logo.desktop-logo {
+  @apply hidden md:flex absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2;
+}
+
+/* Show on mobile, hide on desktop */
+.navbar-logo.mobile-logo {
+  @apply flex md:hidden;
+}
+
+.navbar-logo-img {
+  @apply w-32 max-h-12 h-auto object-contain;
+}
+
+.navbar-logo.desktop-logo .navbar-logo-img {
+  @apply w-40 lg:w-48 max-h-14 h-auto object-contain;
+}
+
+/* Make language and settings icons smaller on mobile */
+.navbar .language-icon,
+.navbar .settings-icon {
+  @apply text-lg md:text-2xl;
+}
+
+.avatar {
+  @apply w-7 h-7 md:w-8 md:h-8 rounded-full text-white shadow flex justify-center items-center font-bold text-xs md:text-sm;
+}
+
+.avatar-text {
+  @apply text-xs md:text-sm font-semibold;
+}
+
+.theme-color {
+  @apply flex items-center gap-5 my-5 flex-wrap ml-3;
+}

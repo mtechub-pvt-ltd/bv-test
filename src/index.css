@@ -1,0 +1,223 @@
+@import "./components/sidebar/sidebar.css";
+@import "./components/navbar/navbar.css";
+@import "./components/card/card.css";
+@import "./components/form/form.css";
+@import "./components/theme/theme.css";
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Roboto" !important;
+}
+
+html, body {
+  overflow-x: hidden;
+  max-width: 100%;
+  position: relative;
+}
+
+/* Ensure all images respect container width on mobile */
+img, video, iframe {
+  max-width: 100%;
+  height: auto;
+}
+
+:root {
+  --primary-background: #000000;
+  --primary-text: #f1f3f3;
+  --secondary-background: white;
+  --secondary-text: #2b2a2a;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --header-background: #f8f8f8;
+}
+
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+.scrollbar-hidden::-webkit-scrollbar {
+  display: none !important;
+}
+
+.scrollbar-hidden {
+  -ms-overflow-style: none;
+  scrollbar-width: none !important;
+}
+
+/* Minimal visible horizontal scrollbar for scrollers */
+.horizontal-scroller::-webkit-scrollbar {
+  height: 8px;
+}
+.horizontal-scroller::-webkit-scrollbar-track {
+  background: transparent;
+}
+.horizontal-scroller::-webkit-scrollbar-thumb {
+  background: rgba(0,0,0,0.18);
+  border-radius: 9999px;
+}
+.horizontal-scroller::-webkit-scrollbar-thumb:hover {
+  background: rgba(0,0,0,0.28);
+}
+.horizontal-scroller {
+  /* Ensure horizontal scrolling only and hide vertical overflow.
+     Give extra bottom padding so the horizontal scrollbar has room to render. */
+  overflow-x: auto;
+  overflow-y: hidden;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 8px; /* space for scrollbar */
+  -ms-overflow-style: auto;
+  scrollbar-width: auto;
+}
+
+/* Viewport that shows a fixed number of cards and forces horizontal overflow
+   - small screens: show 2 cards
+   - medium screens: show 3 cards
+   - large screens: show 4 cards
+   Card width is 14rem (w-56) and gap is 0.75rem (gap-3) */
+.scroller-viewport {
+  /* Allow the scroller to use full available width; scrollbar appears only when
+     the inner content is wider than the container (auto behavior). */
+  width: 100%;
+}
+
+/* Active dot */
+.swiper-pagination-bullet-active {
+  @apply bg-yellow-500;
+}
+.swiper-button-prev,
+.swiper-button-next {
+  @apply text-white bg-black/60 rounded-full w-14 h-14 flex items-center justify-center transition-all duration-300;
+}
+
+.swiper-button-prev::after,
+.swiper-button-next::after {
+  font-size: 24px;
+  font-weight: bold;
+  color: white;
+}
+
+.swiper-button-prev:hover,
+.swiper-button-next:hover {
+  @apply bg-black/90 scale-105 shadow-lg;
+}
+
+@media (max-width: 768px) {
+  .swiper-button-prev,
+  .swiper-button-next {
+    @apply w-10 h-10;
+  }
+  .swiper-button-prev::after,
+  .swiper-button-next::after {
+    font-size: 18px;
+  }
+}
+
+.full {
+  @apply h-screen w-screen flex flex-row overflow-hidden;
+  max-width: 100vw;
+  position: relative;
+}
+
+.flex-between {
+  @apply flex items-center justify-between;
+}
+
+.flex-center {
+  @apply flex items-center justify-center;
+}
+
+.flex-start {
+  @apply flex items-start justify-start;
+}
+
+.flex-end {
+  @apply flex items-end justify-end;
+}
+
+.flex-col-center {
+  @apply flex flex-col items-center justify-center;
+}
+
+.flex-col-start {
+  @apply flex flex-col items-start justify-start;
+}
+
+.flex-col-end {
+  @apply flex flex-col items-end justify-end;
+}
+
+.header {
+  @apply flex flex-col md:flex-row justify-between items-center mb-8 gap-4 md:gap-0;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.header-items {
+  @apply flex flex-col md:flex-row justify-between items-center gap-3 w-full md:w-auto;
+  max-width: 100%;
+  overflow: visible;
+}
+
+.header-buttons {
+  @apply flex  md:flex-row justify-between items-center gap-3 w-full md:w-auto;
+  max-width: 100%;
+  flex-wrap: wrap;
+}
+
+.btn-container {
+  @apply flex items-center justify-center w-full;
+}
+
+.profile-item {
+  @apply w-full h-auto dark:text-dark_text_1 flex justify-start items-center py-1 gap-2;
+}
+
+.profile-data {
+  @apply grid grid-cols-1 sm:grid-cols-2  md:grid-cols-3 gap-2 my-5 w-full;
+}
+
+@layer utilities {
+  /* Light Theme Scrollbar */
+  ::-webkit-scrollbar {
+    width: 7px;
+    height: 7px;
+  }
+
+  ::-webkit-scrollbar-track {
+    background-color: #fff; /* Light track */
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background-color: #ccc; /* Light thumb */
+    border-radius: 5px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background-color: #ccc; /* Light hover thumb */
+  }
+
+  /* Dark Theme Scrollbar */
+  .dark ::-webkit-scrollbar-track {
+    background-color: #000000; /* Dark track */
+  }
+
+  .dark ::-webkit-scrollbar-thumb {
+    background-color: #1a1a1a; /* Dark thumb */
+  }
+
+  .dark ::-webkit-scrollbar-thumb:hover {
+    background-color: #333333; /* Dark hover thumb */
+  }
+}
